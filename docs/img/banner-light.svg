@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Honeypot SSH. Ataques simulados, analizados según MITRE ATT&amp;CK">
+  <title>Honeypot SSH: Ataques simulados, analizados según MITRE ATT&amp;CK</title>
+  <style>
+    .name { font: 800 76px "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: -1.5px; fill: #172033; }
+    .term { font: 500 26px "Cascadia Mono", Consolas, "SFMono-Regular", "Liberation Mono", monospace; fill: #55607a; }
+    .prompt { font: 700 26px "Cascadia Mono", Consolas, "SFMono-Regular", "Liberation Mono", monospace; fill: #a86400; }
+    .cover { animation: type 3.2s steps(48, end) .6s both; }
+    .cursor { animation: blink 1s steps(1, end) infinite; }
+    @keyframes type { from { transform: translateX(0); } to { transform: translateX(748.8px); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .cover { animation: none; transform: translateX(748.8px); }
+      .cursor { animation: none; }
+    }
+  </style>
+  <rect width="1200" height="260" rx="14" fill="#eef1f4"/>
+  <rect x="64" y="220" width="72" height="4" fill="#a86400"/>
+  <text class="name" x="64" y="122">Honeypot SSH</text>
+  <text class="prompt" x="64" y="190">&gt;</text>
+  <text class="term" x="98" y="190" textLength="748.8" lengthAdjust="spacing">Ataques simulados, analizados según MITRE ATT&amp;CK</text>
+  <g class="cover">
+    <rect x="98" y="164" width="788.8" height="38" fill="#eef1f4"/>
+    <rect class="cursor" x="100" y="168" width="13.6" height="26" fill="#a86400"/>
+  </g>
+</svg>

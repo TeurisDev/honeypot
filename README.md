@@ -1,4 +1,7 @@
-# Honeypot SSH con análisis MITRE ATT&CK
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.svg">
+  <img src="docs/img/banner-light.svg" width="100%" alt="Honeypot SSH. Ataques simulados, analizados según MITRE ATT&CK">
+</picture>
 
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
