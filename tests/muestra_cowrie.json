@@ -1,0 +1,13 @@
+{"eventid": "cowrie.session.connect", "src_ip": "10.66.0.21", "session": "aaa111", "timestamp": "2026-12-03T10:00:00.000000Z"}
+{"eventid": "cowrie.login.failed", "src_ip": "10.66.0.21", "session": "aaa111", "username": "root", "password": "123456", "timestamp": "2026-12-03T10:00:01.000000Z"}
+{"eventid": "cowrie.login.failed", "src_ip": "10.66.0.21", "session": "aaa111", "username": "root", "password": "password", "timestamp": "2026-12-03T10:00:02.000000Z"}
+{"eventid": "cowrie.login.failed", "src_ip": "10.66.0.21", "session": "aaa111", "username": "admin", "password": "123456", "timestamp": "2026-12-03T10:00:03.000000Z"}
+esto no es json
+{"eventid": "cowrie.login.failed", "src_ip": "10.66.0.21", "session": "aaa111", "username": "root", "password": "toor", "timestamp": "2026-12-03T10:00:04.000000Z"}
+{"eventid": "cowrie.login.success", "src_ip": "10.66.0.21", "session": "aaa111", "username": "root", "password": "admin123", "timestamp": "2026-12-03T10:00:05.000000Z"}
+{"eventid": "cowrie.command.input", "src_ip": "10.66.0.21", "session": "aaa111", "input": "uname -a", "timestamp": "2026-12-03T10:00:06.000000Z"}
+{"eventid": "cowrie.session.closed", "src_ip": "10.66.0.21", "session": "aaa111", "timestamp": "2026-12-03T10:00:07.000000Z"}
+
+{"eventid": "cowrie.session.connect", "src_ip": "10.66.0.22", "session": "bbb222", "timestamp": "2026-12-03T10:05:00.000000Z"}
+{"eventid": "cowrie.client.version", "src_ip": "10.66.0.22", "session": "bbb222", "version": "SSH-2.0-Go", "timestamp": "2026-12-03T10:05:00.500000Z"}
+{"eventid": "cowrie.command.input", "src_ip": "10.66.0.22", "session": "bbb222", "input": "crontab -l", "timestamp": "2026-12-03T10:05:01.000000Z"}

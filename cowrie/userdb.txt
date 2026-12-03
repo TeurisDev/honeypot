@@ -1,0 +1,4 @@
+# usuario:x:password (Cowrie exige ASCII). Solo estas credenciales "funcionan".
+root:x:admin123
+pi:x:raspberry
+ubuntu:x:ubuntu

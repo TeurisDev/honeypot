@@ -1,0 +1,61 @@
+# Honeypot SSH en una red aislada, simulador a demanda y panel en vivo.
+#
+#   docker compose up -d --build      honeypot + panel (http://127.0.0.1:8080)
+#   docker compose up -d simulador    empieza una simulación
+#   docker compose stop simulador     la termina
+#   docker compose --profile simulador down -v   lo apaga todo y borra los logs
+
+x-endurecido: &endurecido
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  cowrie:
+    <<: *endurecido
+    # v3.1.10, fijada por digest para que el proyecto sea reproducible
+    image: cowrie/cowrie@sha256:bb427704a27b1c18f5988292db9473944aa5d4055b749125702d569f352ea299
+    restart: unless-stopped
+    volumes:
+      - ./cowrie/cowrie.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
+      - ./cowrie/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
+      - logs:/cowrie/cowrie-git/var/log/cowrie
+    networks:
+      honeynet:
+        ipv4_address: 10.66.0.10
+    # Sin "ports": el honeypot no es accesible desde fuera de la red interna.
+
+  simulador:
+    <<: *endurecido
+    build: ./simulador
+    image: honeypot-simulador
+    profiles: [simulador]   # no arranca con "up"; se enciende a mano
+    read_only: true
+    deploy:
+      replicas: 3           # tres bots, cada uno con su IP
+    depends_on: [cowrie]
+    networks: [honeynet]
+
+  panel:
+    <<: *endurecido
+    build: ./analizador
+    image: honeypot-panel
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - logs:/logs:ro
+      - ./informes:/informes
+    ports:
+      - "127.0.0.1:8080:8080"   # solo accesible desde este equipo
+    networks: [panel]
+
+networks:
+  honeynet:
+    internal: true   # sin puerta de enlace: no hay salida a internet
+    ipam:
+      config:
+        - subnet: 10.66.0.0/24
+          ip_range: 10.66.0.128/25   # IP dinámicas de los bots: .128 en adelante
+  panel: {}
+
+volumes:
+  logs:
